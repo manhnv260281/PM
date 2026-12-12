@@ -1,0 +1,33 @@
+{
+  "name": "pm-xaylap",
+  "version": "1.0.0",
+  "description": "Phần mềm quản lý dự án ngành xây dựng, xây lắp (ERP Project Management)",
+  "type": "module",
+  "main": "src/server.js",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "db:migrate": "node src/migrate.js",
+    "db:seed": "node src/seed.js",
+    "db:reset": "node src/migrate.js --reset && node src/seed.js",
+    "test": "vitest run",
+    "test:unit": "vitest run tests/unit",
+    "test:api": "vitest run tests/api",
+    "test:e2e": "vitest run tests/e2e",
+    "test:report": "vitest run --reporter=default --reporter=json --outputFile.json=reports/vitest-results.json --reporter=junit --outputFile.junit=reports/junit.xml; node scripts/gen-test-report.js"
+  },
+  "license": "UNLICENSED",
+  "dependencies": {
+    "express": "^5.3.0",
+    "pg": "^8.23.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "playwright": "^1.63.0",
+    "supertest": "^7.3.2",
+    "vitest": "^5.1.2"
+  }
+}
